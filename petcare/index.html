@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PetCare Platform – Help stray animals by reporting and tracking animals in need." />
+  <title>PetCare Platform – Help Stray Animals</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" onclick="showSection('home')">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">PetCare</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"    class="nav-link active" data-section="home"    onclick="navClick(this,'home')">Home</a></li>
+        <li><a href="#report"  class="nav-link"        data-section="report"  onclick="navClick(this,'report')">Report Animal</a></li>
+        <li><a href="#reports" class="nav-link"        data-section="reports" onclick="navClick(this,'reports')">View Reports</a></li>
+        <li><a href="#report"  class="nav-cta"                                onclick="navClick(null,'report')">+ Report Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HOME SECTION ===================== -->
+  <section class="section" id="home">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">🌍 Making a difference, one paw at a time</div>
+      <h1 class="hero-title">Every Animal<br /><span class="gradient-text">Deserves Care</span></h1>
+      <p class="hero-subtitle">
+        PetCare Platform connects compassionate people with stray animals in need.
+        Report animals, track their status, and help build a kinder world together.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroReportBtn" onclick="navClick(null,'report')">
+          🐾 Report an Animal
+        </button>
+        <button class="btn btn-secondary" onclick="navClick(null,'reports')">
+          📋 View All Reports
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Animals Reported</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="statHelped">0</span>
+          <span class="stat-label">Animals Helped</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Always Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features" id="features">
+      <div class="section-header">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to help an animal in need</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Spot & Report</h3>
+          <p>See a stray animal in need? Fill in our quick form with location, status, and a description.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Track Status</h3>
+          <p>Reports are listed publicly so the community can follow up and ensure animals receive help.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">❤️</div>
+          <h3>Make an Impact</h3>
+          <p>Your reports mobilise volunteers and shelters to rescue and care for animals in your area.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REPORT FORM SECTION ===================== -->
+  <section class="section hidden" id="report">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <span class="form-icon">🐾</span>
+        <h2>Report an Animal</h2>
+        <p>Fill in the details below to help us locate and assist the animal.</p>
+      </div>
+
+      <form id="reportForm" novalidate>
+        <div class="form-group">
+          <label for="animalType">Animal Type <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="animalType" required>
+              <option value="">Select type…</option>
+              <option value="Dog">🐕 Dog</option>
+              <option value="Cat">🐈 Cat</option>
+              <option value="Bird">🐦 Bird</option>
+              <option value="Rabbit">🐇 Rabbit</option>
+              <option value="Other">🐾 Other</option>
+            </select>
+          </div>
+          <span class="field-error" id="animalTypeErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location <span class="required">*</span></label>
+          <input type="text" id="location" placeholder="Street, neighbourhood, or landmark…" required />
+          <span class="field-error" id="locationErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Status <span class="required">*</span></label>
+          <div class="status-grid">
+            <label class="status-chip">
+              <input type="radio" name="status" value="Injured" required />
+              <span>🤕 Injured</span>
+            </label>
+            <label class="status-chip">
+              <input type="radio" name="status" value="Hungry" />
+              <span>🍽️ Hungry</span>
+            </label>
+            <label class="status-chip">
+              <input type="radio" name="status" value="Sick" />
+              <span>🤒 Sick</span>
+            </label>
+            <label class="status-chip">
+              <input type="radio" name="status" value="Lost" />
+              <span>🔍 Lost</span>
+            </label>
+            <label class="status-chip">
+              <input type="radio" name="status" value="Abandoned" />
+              <span>😢 Abandoned</span>
+            </label>
+            <label class="status-chip">
+              <input type="radio" name="status" value="Needs Home" />
+              <span>🏠 Needs Home</span>
+            </label>
+          </div>
+          <span class="field-error" id="statusErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea id="description" rows="4" placeholder="Describe the animal's condition, appearance, and any other helpful details…" required></textarea>
+          <span class="char-count" id="charCount">0 / 300</span>
+          <span class="field-error" id="descriptionErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reporter">Your Name <span class="optional">(optional)</span></label>
+          <input type="text" id="reporter" placeholder="Anonymous" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+          <span id="submitText">Submit Report</span>
+          <span id="submitSpinner" class="spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast hidden" id="successToast">
+      <span class="toast-icon">✅</span>
+      <span>Report submitted successfully! Thank you for making a difference.</span>
+    </div>
+  </section>
+
+  <!-- ===================== REPORTS LIST SECTION ===================== -->
+  <section class="section hidden" id="reports">
+    <div class="reports-header">
+      <div class="section-header">
+        <h2 class="section-title">Animal Reports</h2>
+        <p class="section-subtitle">Browse and help animals near you</p>
+      </div>
+      <div class="reports-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by location or status…" />
+        </div>
+        <div class="select-wrapper filter-select">
+          <select id="filterStatus">
+            <option value="">All Statuses</option>
+            <option value="Injured">🤕 Injured</option>
+            <option value="Hungry">🍽️ Hungry</option>
+            <option value="Sick">🤒 Sick</option>
+            <option value="Lost">🔍 Lost</option>
+            <option value="Abandoned">😢 Abandoned</option>
+            <option value="Needs Home">🏠 Needs Home</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="reports-grid" id="reportsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <span class="empty-icon">🐾</span>
+      <p>No reports found. Be the first to help an animal!</p>
+      <button class="btn btn-primary" onclick="navClick(null,'report')">Report an Animal</button>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">PetCare Platform</span>
+      </div>
+      <p class="footer-tagline">Connecting compassion with animals in need.</p>
+      <div class="footer-links">
+        <a href="#home"    onclick="navClick(null,'home')">Home</a>
+        <a href="#report"  onclick="navClick(null,'report')">Report</a>
+        <a href="#reports" onclick="navClick(null,'reports')">Reports</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 PetCare Platform — Built with ❤️ for stray animals everywhere.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
